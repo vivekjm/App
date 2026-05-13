@@ -2741,8 +2741,17 @@ function getExportIntegrationActionFragments(translate: LocalizedTranslate, repo
                     // The first three characters in a Salesforce ID is the expense type
                     url = nonReimbursableUrls.at(0)?.substring(0, SALESFORCE_EXPENSES_URL_PREFIX.length + 3) ?? '';
                     break;
-                default:
+                case CONST.EXPORT_LABELS.INTACCT:
+                case CONST.EXPORT_LABELS.SAGE_INTACCT:
+                case CONST.EXPORT_LABELS.QBD:
+                    // Intacct and QBD exports store IDs instead of browsable URLs.
+                    url = '';
+                    break;
+                case CONST.EXPORT_LABELS.QBO:
                     url = QBO_EXPENSES_URL;
+                    break;
+                default:
+                    url = '';
             }
         }
 
